@@ -12,13 +12,18 @@ flowchart LR
 
 | You do this | The cat does this |
 |---|---|
-| Move the mouse | 🚶 Walks after it |
-| Flick it fast | 🏃 Runs |
-| Click | 🐾 Goes there and taps with its paw |
-| Stop | 🪑 Sits |
-| Wait about 9 seconds | 💤 Naps |
+| Move the mouse | 🚶 Walks or trots after it |
+| Move far or flick fast | 🏃 Gallops |
+| Click or tap the page | 🐾 Runs there and taps, then the click happens |
+| Click the cat | 💗 Purrs and shows hearts |
+| Double-click | 🤸 Jumps |
+| Hold and drag the cat | 🐱 Hangs by the scruff |
+| Let go | 🍂 Drops, lands and shakes it off |
+| Stop | 🪑 Stands, then sits |
+| Leave it alone | 🧼 Grooms, meows and stretches |
+| Wait about 27 seconds | 💤 Sleeps and dreams about a fish |
 
-Press the 🐈 button to change its fur, coat, size, speed and sounds.
+Press the 🐈 button to change its fur, coat, size, speed and sounds, or to ask for a trick.
 
 🔊 There are soft sounds for paw taps, meows, purring, theme changes and the split button.
 
