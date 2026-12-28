@@ -6,5 +6,5 @@ const SITES = [
   { name: 'Cube Timer', about: 'Speedcubing timer and stats', group: 'Tools', icon: 'cube', color: '#5b9dff', image: '',
     url: 'https://anontorb.github.io/speed_cube_timer/' },
   { name: 'Timer & Counter', about: 'Study, workout and tap counting', group: 'Tools', icon: 'timer', color: '#e0568a', image: '',
-    url: 'https://anontorb.github.io/timer-counter/' }, // change to your real link
+    url: 'https://anontorb.github.io/timer_counter/' }, // change to your real link
 ];
