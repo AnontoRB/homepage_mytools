@@ -1,11 +1,34 @@
 // A cat that follows the mouse, and its settings (top right)
 (() => {
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const defaults = { on: !calm, color: '#f2a65a', coat: 'stripes', size: 22, speed: 260, trail: true, react: true, sleep: true };
+  const defaults = { on: !calm, color: '#f2a65a', coat: 'stripes', size: 22, speed: 260, trail: true, react: true, sleep: true, sound: true, volume: 50 };
   let o = { ...defaults };
   try { Object.assign(o, JSON.parse(localStorage.getItem('home-cat'))); } catch {}
   const save = () => { try { localStorage.setItem('home-cat', JSON.stringify(o)); } catch {} };
   const add = html => { document.body.insertAdjacentHTML('beforeend', html); return document.body.lastElementChild; };
+
+  // sounds are made in the browser, so there are no audio files to upload
+  let audio;
+  function tone(from, to, length, type = 'sine', wait = 0, loud = 1) {
+    const at = audio.currentTime + wait, osc = audio.createOscillator(), gain = audio.createGain();
+    osc.type = type; osc.frequency.setValueAtTime(from, at); osc.frequency.exponentialRampToValueAtTime(to, at + length);
+    gain.gain.setValueAtTime(.0001, at);
+    gain.gain.exponentialRampToValueAtTime(Math.max(.0002, o.volume / 100 * .3 * loud), at + .015);
+    gain.gain.exponentialRampToValueAtTime(.0001, at + length);
+    osc.connect(gain).connect(audio.destination); osc.start(at); osc.stop(at + length);
+  }
+  const SOUNDS = {
+    tap: () => tone(220, 70, .12, 'triangle'),
+    meow: () => { tone(520, 900, .18, 'triangle', .08, .7); tone(900, 480, .3, 'triangle', .26, .7); },
+    purr: () => { for (let i = 0; i < 14; i++) tone(70, 55, .06, 'sawtooth', i * .07, .35); },
+    pop: () => tone(420, 780, .09),
+    slash: () => { tone(1800, 120, .28, 'sawtooth', 0, .6); tone(140, 45, .3, 'square', .28, .5); },
+    join: () => tone(300, 600, .25, 'sine', 0, .7)
+  };
+  // browsers only allow sound after a click or a key press
+  const wake = () => { try { audio ||= new AudioContext(); if (audio.state === 'suspended') audio.resume(); } catch {} };
+  for (const type of ['pointerdown', 'keydown']) addEventListener(type, wake, true);
+  window.sfx = name => { if (o.sound && audio) SOUNDS[name](); };
 
   add(`<style>
     #gear { position:fixed; top:12px; right:68px; z-index:3; }
@@ -23,6 +46,8 @@
     <label>Paw prints <input type="checkbox" data-k="trail"></label>
     <label>Tap where I click <input type="checkbox" data-k="react"></label>
     <label>Nap when bored <input type="checkbox" data-k="sleep"></label>
+    <label>Sounds <input type="checkbox" data-k="sound"></label>
+    <label>Volume <input type="range" data-k="volume" min="0" max="100"></label>
     <button id="reset">Reset cat</button></div>`);
   const fill = () => panel.querySelectorAll('[data-k]').forEach(i => i.type === 'checkbox' ? i.checked = o[i.dataset.k] : i.value = o[i.dataset.k]);
   panel.oninput = e => { const i = e.target, k = i.dataset.k; if (!k) return; o[k] = i.type === 'checkbox' ? i.checked : i.type === 'range' ? +i.value : i.value; save(); };
@@ -130,10 +155,11 @@
         if (o.trail && (stepped += step) > 26 * s) { stepped = 0; bits.push({ x: me.x, y: me.y, age: 0, life: 1.2 }); }
       } else if (tap) {
         state = 'tap'; tap.t += dt;
-        if (!tap.hit && tap.t >= .33) { tap.hit = true; bits.push({ ring: true, x: tap.x, y: tap.y, age: 0, life: .45 }); }
+        if (!tap.hit && tap.t >= .33) { tap.hit = true; sfx('tap'); if (Math.random() < .35) sfx('meow'); bits.push({ ring: true, x: tap.x, y: tap.y, age: 0, life: .45 }); }
         if (tap.t > .7) { tap = null; state = 'sit'; }
       } else {
-        rest += dt; state = o.sleep && rest > 9 ? 'sleep' : 'sit';
+        rest += dt; const was = state; state = o.sleep && rest > 9 ? 'sleep' : 'sit';
+        if (state === 'sleep' && was !== 'sleep') sfx('purr');
         if (state === 'sleep' && Math.random() < dt) bits.push({ z: true, x: me.x + face * 20 * s, y: me.y - 30 * s, age: 0, life: 1.6 });
       }
     }

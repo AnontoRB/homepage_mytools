@@ -92,6 +92,7 @@ try { current = localStorage.getItem('home-theme') || (matchMedia('(prefers-colo
 function apply(id, chosen) {
   const look = looks[id], root = document.documentElement;
   current = id;
+  if (chosen) window.sfx?.('pop');
   root.classList.toggle('light', look ? look.light : id === 'light');
   for (const k of ['bg', 'fg', 'ac']) look ? root.style.setProperty('--' + k, look[k]) : root.style.removeProperty('--' + k);
   root.style.backgroundImage = look ? look.art() : '';
@@ -203,7 +204,7 @@ function split() {
   }
   function toggle(on) {
     if (on === isOpen) return;
-    isOpen = on; arm(false); cancelAnimationFrame(frame);
+    isOpen = on; window.sfx?.(on ? 'slash' : 'join'); arm(false); cancelAnimationFrame(frame);
     tip.textContent = on ? 'Splitting…' : 'Click to split';
     const from = progress, start = performance.now(), wait = on && !calm ? 340 : 0;
     if (wait) { box.classList.add('impact'); tear(box); }

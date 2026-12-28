@@ -18,7 +18,9 @@ flowchart LR
 | Stop | 🪑 Sits |
 | Wait about 9 seconds | 💤 Naps |
 
-Press the 🐈 button to change its fur, coat, size and speed.
+Press the 🐈 button to change its fur, coat, size, speed and sounds.
+
+🔊 There are soft sounds for paw taps, meows, purring, theme changes and the split button.
 
 ## Themes
 
