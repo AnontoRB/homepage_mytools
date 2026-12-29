@@ -6,42 +6,57 @@ Small tools I build for cubing, studying and training, with a cat that follows y
 flowchart LR
     A[🏠 Home] --> B[🧊 Cube Timer]
     A --> C[⏱️ Timer & Counter]
+    A --> D[♟️ Chess]
 ```
 
 ## Meet the cat
 
+The first time the page opens, the cat walks in from the left. After that it always starts from wherever it is.
+
 | You do this | The cat does this |
 |---|---|
 | Move the mouse | 🚶 Walks or trots after it |
+| Move the mouse while it naps | 🥱 Gets up and comes from where it slept |
 | Move far or flick fast | 🏃 Gallops |
 | Click or tap the page | 🐾 Runs there and taps, then the click happens |
 | Click the cat | 💗 Purrs and shows hearts |
 | Double-click | 🤸 Jumps |
 | Hold and drag the cat | 🐱 Hangs by the scruff |
 | Let go | 🍂 Drops, lands and shakes it off |
-| Stop | 🪑 Stands, then sits |
-| Leave it alone | 🧼 Grooms, meows and stretches |
-| Wait about 27 seconds | 💤 Sleeps and dreams about a fish |
+| Stop moving | 👀 Plays with the cursor for a few seconds |
+| Leave it alone | 🧶 Scratches the post, eats, plays with the yarn, then sleeps in its bed |
+| Rest the cursor on one of its things | 🎯 Uses that thing |
 
-Press the 🐈 button to change its fur, coat, size, speed and sounds, or to ask for a trick.
+A nap you ask for with the **Sleep** button lasts until you pet the cat.
 
-🔊 There are soft sounds for paw taps, meows, purring, theme changes and the split button.
+## The cat's things
+
+The bed, bowl, yarn and scratching post sit above the site buttons. Click one to see it react. Hold and drag to move it; your layout is remembered.
+
+## Cat settings
+
+Press the 🐈 button to change its fur, coat, size, speed, area height, cursor delay and sounds, to ask for a trick, to reset the cat or to put its things back.
 
 ## Themes
 
-Click the theme button for dark or light. Hold it to see all themes.
+Click the theme button for dark or light. Hold or right-click it to see all themes.
 
-🌙 Dark · ☀️ Light · 🐰 Blossom · 🌊 Ocean · 🌿 Meadow · 🌌 Starlight · 🌇 Sunset
+🌙 Dark · ☀️ Light · 🌌 Starlight · 🌇 Sunset · 🌅 Sunrise
 
 ## Files
 
+Keep them all in the same folder.
+
 ```
 index.html   the page
-buddy.js     the cat and its settings
-themes.js    colors and wallpapers
+style.css    how everything looks
 sites.js     your name and your list of sites
+themes.js    colors and wallpapers
+main.js      clock, theme button, site buttons and the split effect
+buddy.js     the cat, its things, its sounds and its settings
+README.md    this file
 ```
 
 ## Add a site
 
-Copy a block in `sites.js`, change it and upload the file. With exactly two sites they share one split button. With any other number you get cards.
+Copy a block in `sites.js`, change it and upload the file. The first two sites share the split button and the rest are cards. Leave `url: ''` to show "Coming soon".
