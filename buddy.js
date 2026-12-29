@@ -179,6 +179,14 @@
   });
 
   // hold a thing and drag it anywhere in the area
+  // on touch screens, stop the page scrolling while a thing is held
+  box.addEventListener(
+    'touchmove',
+    (e) => {
+      if (drag) e.preventDefault();
+    },
+    { passive: false },
+  );
 
   // MOVING THINGS: hold and drag; places are remembered
   let swallow = false,
@@ -289,7 +297,13 @@
     cat = e.detail;
     draw();
   });
-  addEventListener('resize', draw);
+  // phones resize the page while scrolling (the address bar), so only a new width redraws there
+  let width = innerWidth;
+  addEventListener('resize', () => {
+    if (matchMedia('(hover: none)').matches && innerWidth === width) return;
+    width = innerWidth;
+    draw();
+  });
   if (window.ResizeObserver) new ResizeObserver(draw).observe(document.getElementById('list'));
   draw();
 })();
@@ -369,7 +383,8 @@
       if (audio.state === 'suspended') audio.resume();
     } catch {}
   };
-  for (const type of ['pointerdown', 'keydown']) addEventListener(type, wake, true);
+  // iPhones only count the end of a touch, so listen for that too
+  for (const type of ['pointerdown', 'pointerup', 'touchend', 'keydown']) addEventListener(type, wake, true);
   window.sfx = (name) => {
     if (o.sound && audio) SOUNDS[name]();
   };
@@ -1418,7 +1433,7 @@
   const AT = { bed: [-3, -5], bowl: [-37, 3], yarn: [-43, 2], post: [-36, 3] };
   // goes to a thing and does something with it
   function visit(name, act, dt) {
-    if (act === 'Sleep' && !o.sleep) act = 'Sit';
+    if (act === 'Sleep' && !o.sleep && !trick) act = 'Sit'; // a nap you ask for still happens
     const s = size();
     const attached = spot?.name === name && spot.there;
     if (!attached && !itemBox(name)) {
@@ -1630,8 +1645,8 @@
       hearts.push({ x: -12 + i * 10 + Math.random() * 5, y: -58 - Math.random() * 8, age: -i * 0.18 });
   }
 
-  addEventListener('pointermove', (e) => {
-    if (e.pointerType === 'touch') return;
+  // the mouse or a finger is at a new place
+  function point(e, finger) {
     pointer.x = e.clientX;
     pointer.y = e.clientY;
     pointer.busy = onButtons(e);
@@ -1644,6 +1659,7 @@
       d = Math.hypot(e.clientX - mouse.x, e.clientY - mouse.y);
     pointer.x = e.clientX;
     pointer.y = e.clientY;
+    if (finger) since = -Infinity; // a finger on the screen is always meant
     if (since === null) {
       since = now;
       clearTimeout(arrive);
@@ -1660,11 +1676,36 @@
     mouse.x = e.clientX;
     mouse.y = e.clientY;
     moved = now;
+  }
+  addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'touch') point(e, false);
   });
+  // touch screens: the cat follows your finger, and the page can still scroll
+  for (const type of ['touchstart', 'touchmove'])
+    addEventListener(
+      type,
+      (e) => {
+        const t = e.touches[0];
+        // not while you hold the cat or one of its things
+        if (!o.on || press || e.target.closest?.('#house [data-item]') || onCat(t)) return;
+        point({ clientX: t.clientX, clientY: t.clientY, target: e.target }, true);
+      },
+      { passive: true },
+    );
+  // a touch screen has no cursor to wait for, so the cat walks in soon after the page opens
+  if (matchMedia('(hover: none)').matches)
+    setTimeout(() => {
+      if (!o.on || seen) return;
+      appear();
+      mouse.x = innerWidth / 2;
+      mouse.y = innerHeight * 0.8;
+      moved = performance.now();
+    }, o.delay * 1000);
   const onCat = (e) =>
     Math.abs(e.clientX - me.x) < 45 * size() &&
     e.clientY > me.y - 75 * size() &&
     e.clientY < me.y + 10 * size();
+  let lastTap = null; // to notice a double click or double tap
   // capture: the page stops some clicks before they would reach us
   addEventListener(
     'click',
@@ -1680,6 +1721,29 @@
       mouse.y = e.clientY;
       outside = false;
       since = -Infinity; // a click is meant
+
+      // a click on one of its things sends the cat there to use it
+      const thing = e.target.closest('#house [data-item]')?.dataset.item;
+      if (thing) {
+        lastTap = null;
+        tap = pending = null;
+        const busyThere = trick?.name === PLAY[thing] || (spot?.name === thing && move === PLAY[thing]);
+        if (!busyThere) start(PLAY[thing]);
+        return; // the click still reaches the thing, so it hops
+      }
+
+      // two quick clicks or taps on empty space: jump (works with a mouse and a finger)
+      if (!e.target.closest('a, button, input, select, label, #split') && !onCat(e)) {
+        const now = performance.now();
+        const twice =
+          lastTap && now - lastTap.at < 400 && Math.hypot(e.clientX - lastTap.x, e.clientY - lastTap.y) < 30;
+        lastTap = twice ? null : { at: now, x: e.clientX, y: e.clientY };
+        if (twice && move !== 'Sleep') {
+          tap = pending = null;
+          start('Jump');
+          return;
+        }
+      }
       if (move === 'Sleep') return; // let it sleep; the click works as usual
       if (!seen) appear();
       if (o.react && o.wait && !e.ctrlKey && !e.metaKey && !e.shiftKey) {
@@ -1697,16 +1761,6 @@
         };
         trick = null;
         rest = 0;
-      }
-    },
-    true,
-  );
-  addEventListener(
-    'dblclick',
-    (e) => {
-      if (o.on && !pending && move !== 'Sleep' && !inSettings(e) && !onCat(e)) {
-        tap = null;
-        start('Jump');
       }
     },
     true,

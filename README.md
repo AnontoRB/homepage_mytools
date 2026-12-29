@@ -15,23 +15,25 @@ The first time the page opens, the cat walks in from the left. After that it alw
 
 | You do this | The cat does this |
 |---|---|
-| Move the mouse | 🚶 Walks or trots after it |
+| Move the mouse, or drag a finger | 🚶 Walks or trots after it |
 | Move the mouse while it naps | 🥱 Gets up and comes from where it slept |
 | Move far or flick fast | 🏃 Gallops |
 | Click or tap the page | 🐾 Runs there and taps, then the click happens |
 | Click the cat | 💗 Purrs and shows hearts |
-| Double-click | 🤸 Jumps |
+| Double-click or double-tap empty space | 🤸 Jumps |
 | Hold and drag the cat | 🐱 Hangs by the scruff |
 | Let go | 🍂 Drops, lands and shakes it off |
 | Stop moving | 👀 Plays with the cursor for a few seconds |
 | Leave it alone | 🧶 Scratches the post, eats, plays with the yarn, then sleeps in its bed |
 | Rest the cursor on one of its things | 🎯 Uses that thing |
 
-A nap you ask for with the **Sleep** button lasts until you pet the cat.
+A nap you ask for, with the **Sleep** button or by clicking the bed, lasts until you pet the cat or give it something else to do.
+
+On phones and tablets the cat walks in shortly after the page opens.
 
 ## The cat's things
 
-The bed, bowl, yarn and scratching post sit above the site buttons. Click one to see it react. Hold and drag to move it; your layout is remembered.
+The bed, bowl, yarn and scratching post sit above the site buttons. Click or tap one and the cat goes there: it sleeps in the bed, eats from the bowl, plays with the yarn and scratches the post. Hold and drag to move it; your layout is remembered.
 
 ## Cat settings
 

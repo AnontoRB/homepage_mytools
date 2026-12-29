@@ -182,7 +182,9 @@ function split() {
   grid.className = 'grid';
   const box = make('div', '', grid);
   box.id = 'split';
-  const tip = make('p', 'Click to split', $('list'));
+  const touch = matchMedia('(hover: none)').matches; // phones and tablets
+  const joined = touch ? 'Tap to split' : 'Click to split';
+  const tip = make('p', joined, $('list'));
   tip.id = 'tip';
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let isOpen = false,
@@ -252,7 +254,7 @@ function split() {
     window.sfx?.(on ? 'slash' : 'join');
     arm(false);
     cancelAnimationFrame(frame);
-    tip.textContent = on ? 'Splitting…' : 'Click to split';
+    tip.textContent = on ? 'Splitting…' : joined;
     const from = progress,
       start = performance.now(),
       wait = on && !calm ? 340 : 0;
@@ -274,7 +276,9 @@ function split() {
         arm(true);
         if (byKey) halves[0].focus();
         byKey = false;
-        tip.textContent = 'Choose one. Press Esc to join them again.';
+        tip.textContent = touch
+          ? 'Choose one. Tap outside to join them again.'
+          : 'Choose one. Press Esc to join them again.';
       }
     };
     frame = requestAnimationFrame(step);
