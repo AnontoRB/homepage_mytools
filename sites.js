@@ -39,13 +39,13 @@ const SITES = [
   },
   // Leave url '' for a "Coming soon" button. Fill these in when the sites are ready.
   {
-    name: 'New site 1',
-    about: 'Coming soon',
-    group: 'More',
+    name: 'Soft Cat',
+    about: 'A pet cat to play with',
+    group: 'Games',
     icon: 'globe',
     color: '#8f7bff',
     image: '',
-    url: '',
+    url: 'https://anontorb.github.io/soft-cat/',
   },
   {
     name: 'New site 2',

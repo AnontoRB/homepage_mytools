@@ -1746,7 +1746,10 @@
       }
       if (move === 'Sleep') return; // let it sleep; the click works as usual
       if (!seen) appear();
-      if (o.react && o.wait && !e.ctrlKey && !e.metaKey && !e.shiftKey) {
+      // new-tab links open at once: browsers may block a tab opened after a delay
+      const newTab = e.target.closest('a[href][target="_blank"]');
+      if (newTab) pending = null;
+      if (o.react && o.wait && !newTab && !e.ctrlKey && !e.metaKey && !e.shiftKey) {
         e.stopPropagation();
         e.preventDefault();
         pending = { el: e.target }; // only the tap delivers it; the latest click wins

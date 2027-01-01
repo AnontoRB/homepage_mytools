@@ -70,8 +70,11 @@ const icons = {
 function card(site, grid, n) {
   const a = make('a', '', grid);
   a.className = 'card';
-  if (site.url) a.href = site.url;
-  else a.classList.add('soon');
+  if (site.url) {
+    a.href = site.url;
+    a.target = '_blank'; // opens in a new tab, so the home page stays
+    a.rel = 'noopener';
+  } else a.classList.add('soon');
   a.style.setProperty('--c', site.color);
   a.style.setProperty('--d', n * 90 + 'ms');
   const cover = make('div', '', a);
@@ -195,6 +198,8 @@ function split() {
   const halves = SITES.slice(0, 2).map((site, i) => {
     const a = make('a', '', box);
     a.className = 'half ' + 'ab'[i];
+    a.target = '_blank';
+    a.rel = 'noopener';
     a.style.setProperty('--c', site.color);
     const d = make('div', '', a);
     d.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${icons[site.icon] || icons.globe}"/></svg>`;
@@ -317,6 +322,8 @@ function tick() {
 // PAGE START: fill in the text and build the buttons
 $('intro').textContent = `I'm ${PROFILE.name}. ${PROFILE.intro}`;
 $('gh').href = PROFILE.github;
+$('gh').target = '_blank';
+$('gh').rel = 'noopener';
 $('search').hidden = true; // search only applies to the card list
 $('search').oninput = () => list($('search').value);
 tick();
