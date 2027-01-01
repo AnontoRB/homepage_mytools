@@ -1746,13 +1746,15 @@
       }
       if (move === 'Sleep') return; // let it sleep; the click works as usual
       if (!seen) appear();
-      // new-tab links open at once: browsers may block a tab opened after a delay
-      const newTab = e.target.closest('a[href][target="_blank"]');
-      if (newTab) pending = null;
-      if (o.react && o.wait && !newTab && !e.ctrlKey && !e.metaKey && !e.shiftKey) {
+      // the GitHub link opens at once; everything else waits for the cat's tap
+      const now = e.target.closest('#gh');
+      if (now) pending = null;
+      if (o.react && o.wait && !now && !e.ctrlKey && !e.metaKey && !e.shiftKey) {
         e.stopPropagation();
         e.preventDefault();
-        pending = { el: e.target }; // only the tap delivers it; the latest click wins
+        const mine = (pending = { el: e.target }); // the latest click wins
+        // browsers block new tabs about 5 seconds after a click, so a slow cat is not waited for
+        setTimeout(() => pending === mine && fire(), 4000);
       }
       if (o.react) {
         tap = {
