@@ -58,7 +58,7 @@ function showMenu() {
 
 // ICONS: line drawings used on the buttons and cards
 const icons = {
-  chess: 'M9 21h6M7 21h10M10 17h4l-1-6h1.5a3.5 3.5 0 10-5 0H11zM8.500 11h7',
+  chess: 'M7 21h11M8.5 21c0-4 5-5 5-9-1.500 1.500-3.500 2-5.500 2L6 15.500 3.500 13l3-5.500L10 5.500V3l3 2.500c4.500.8 6.500 4.500 6.500 8.500 0 3-1.500 4.500-1.500 7M10 9h.01',
   cube: 'M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9',
   timer: 'M12 21a8 8 0 100-16 8 8 0 000 16zM12 9v4l3 2M9 2h6',
   game: 'M7 8h10a5 5 0 010 10l-3-2h-4l-3 2A5 5 0 017 8zM8 11v3M6.5 12.5h3M16 12h.01',
